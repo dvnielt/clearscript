@@ -1,0 +1,53 @@
+# =============================================================================
+# render.yaml — Render Blueprint for ClearScript
+# =============================================================================
+# One-click deploy: connect your repo in the Render dashboard → New → Blueprint
+# Render reads this file and provisions the service automatically.
+#
+# Docs: https://render.com/docs/blueprint-spec
+# =============================================================================
+
+services:
+  - type: web
+    name: clearscript
+    runtime: docker
+
+    # Free tier: 512 MB RAM, 0.1 CPU, sleeps after 15 min of inactivity.
+    # Upgrade to "starter" ($7/mo) for always-on with more resources.
+    plan: free
+
+    # Path to the Dockerfile, relative to the repo root.
+    dockerfilePath: ./Dockerfile
+
+    # Render hits this endpoint to decide if the container is healthy.
+    # FastAPI returns {"status": "ready"} once the service initialises.
+    healthCheckPath: /api/status
+
+    # Automatically redeploy whenever you push to the connected branch.
+    autoDeploy: true
+
+    envVars:
+      # -------------------------------------------------------------------------
+      # REQUIRED — must be set in the Render dashboard (or entered when prompted
+      # during Blueprint deploy). sync: false means it is never stored in this
+      # file — keeping your secret out of git entirely.
+      # Get a free key at: https://console.groq.com
+      # -------------------------------------------------------------------------
+      - key: GROQ_API_KEY
+        sync: false
+
+      # -------------------------------------------------------------------------
+      # LLM model used for transcript cleaning.
+      # llama-3.1-8b-instant  — fast, free, good quality  (default)
+      # llama-3.3-70b-versatile — higher quality, still free but slower
+      # -------------------------------------------------------------------------
+      - key: LLM_MODEL
+        value: llama-3.1-8b-instant
+
+      # -------------------------------------------------------------------------
+      # Directory that FastAPI's StaticFiles mount looks for.
+      # The Dockerfile copies the compiled React app to /app/static, which
+      # matches this value (relative to WORKDIR /app inside the container).
+      # -------------------------------------------------------------------------
+      - key: STATIC_DIR
+        value: static

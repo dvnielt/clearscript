@@ -1,0 +1,112 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-8);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: white;
+  background: var(--color-primary);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg), var(--shadow-primary-glow);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    background var(--transition-base);
+  min-height: 56px;
+  min-width: 220px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-xl), 0 0 28px rgba(99, 102, 241, 0.5);
+  background: var(--color-primary-hover);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: var(--shadow-md);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.button.recording {
+  background: var(--color-recording);
+  box-shadow: var(--shadow-lg), 0 0 24px var(--color-recording-glow);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.button.recording:hover:not(:disabled) {
+  background: #dc2626;
+  box-shadow: var(--shadow-xl), 0 0 32px rgba(239, 68, 68, 0.5);
+}
+
+.button.processing {
+  background: var(--color-bg-elevated);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border);
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  animation: none;
+}
+
+.button.processing .icon {
+  animation: spin 1s linear infinite;
+}
+
+.hint {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: var(--shadow-lg), 0 0 20px var(--color-recording-glow);
+  }
+  50% {
+    opacity: 0.88;
+    box-shadow: var(--shadow-lg), 0 0 36px rgba(239, 68, 68, 0.5);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 640px) {
+  .button {
+    min-width: 180px;
+    padding: var(--space-4) var(--space-6);
+    font-size: var(--font-size-lg);
+  }
+
+  .icon {
+    width: 20px;
+    height: 20px;
+  }
+}

@@ -1,0 +1,50 @@
+# =============================================================================
+# .dockerignore — keeps the Docker build context lean and fast
+# =============================================================================
+# Docker sends everything NOT listed here to the daemon before building.
+# Excluding large/unnecessary directories dramatically speeds up builds.
+
+# --- Node ---
+frontend/node_modules
+frontend/dist            # built fresh inside Docker; don't send stale local build
+
+# --- Python ---
+backend/.venv
+backend/__pycache__
+backend/static           # only exists locally if you ran the app in production mode
+
+# --- Python bytecode (anywhere in the tree) ---
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/*.pyd
+
+# --- Secrets (NEVER send to Docker daemon / image layers) ---
+.env
+**/.env
+**/.env.*
+!**/.env.example         # .env.example is safe to include (no real secrets)
+
+# --- IDE / editor ---
+.vscode
+.idea
+*.code-workspace
+
+# --- Dev Container ---
+.devcontainer
+
+# --- Version control ---
+.git
+.gitignore
+.gitattributes
+
+# --- OS artefacts ---
+.DS_Store
+Thumbs.db
+
+# --- Docs (not needed at runtime) ---
+*.md
+!README.md               # keep README.md if you want it baked in (optional)
+
+# --- Misc ---
+.dockerignore            # no need to copy itself
